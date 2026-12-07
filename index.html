@@ -130,49 +130,77 @@ details.help li{margin:4px 0}
 .poseph{position:relative}
 .nclose{float:right;border:0;background:#eceef4;border-radius:999px;min-height:32px;padding:4px 10px;font-size:12.5px;font-weight:600;margin:0 0 4px 6px}
 @media(max-width:600px){.top h1{flex-basis:100%;font-size:16px}.top .btn.sm{min-height:34px;padding:4px 9px;font-size:12.5px}#saveState{flex:1}.notice{font-size:12px}}
+/* v2: 간소화 */
+.top h1{font-size:16px}
+.bk{position:relative}
+.bk summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#343a4f;border-color:#4a5170;color:#fff}
+.bk summary::-webkit-details-marker{display:none}
+.bkbox{position:absolute;right:0;top:40px;z-index:40;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bkbox .btn{color:var(--ink)}
+.tabs button{min-width:62px;padding:13px 8px}
+details.sub2{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+details.sub2>summary,details.help>summary,details.card>summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;min-height:40px;color:var(--sub)}
+details.card{padding:6px 14px}
+.lk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.lk .tgl{padding:0 0 10px;white-space:nowrap}
+.selline{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--acc2);border-radius:10px;padding:6px 10px;margin:6px 0 10px;font-size:14px}
+.shotsel{align-items:flex-start}
+.shotsel .ph{width:120px}
+.shotinfo{min-width:0;flex:1}
+.odesc{white-space:pre-wrap;word-break:break-word;font-size:13.5px;margin:6px 0;background:#f7f8fb;border-radius:10px;padding:8px 10px}
+.ofl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:6px 0}
+.ofl dt{font-weight:700;color:var(--sub)}.ofl dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.attach2{margin:6px 0}
+#barCap{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
+.barrow{display:flex;gap:8px;align-items:stretch}
+#miniSel{flex:none;width:52px;border:1px solid var(--line);background:#f0f1f5;border-radius:10px;padding:0;overflow:hidden;display:block}
+#miniSel img{width:100%;height:100%;min-height:54px;object-fit:cover}
+#miniSel .nophoto{display:grid;place-items:center;height:100%;min-height:54px;font-size:11px;color:var(--sub);text-align:center}
+#copyBtn{flex:1;min-width:0;min-height:54px;font-size:16px;padding:8px 10px}
+#savePhotoBtn{flex:none;min-height:54px;padding:6px 10px;font-size:13px;line-height:1.25}
+#savePhotoBtn:disabled{opacity:.4}
+.card .hint:empty{display:none}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="row1">
-    <h1>📸 포토 스튜디오 프롬프트 대시보드</h1>
+    <h1>📸 포토 스튜디오 프롬프트</h1>
     <span id="saveState">불러오는 중…</span>
-    <button class="btn sm" data-act="exportJSON">⬇︎ JSON 내보내기</button>
-    <button class="btn sm" data-act="importJSON">⬆︎ JSON 가져오기</button>
+    <details class="bk"><summary class="btn sm">백업</summary><div class="bkbox"><button class="btn sm" data-act="exportJSON" type="button">⬇︎ JSON 내보내기</button><button class="btn sm" data-act="importJSON" type="button">⬆︎ JSON 가져오기</button><div class="small">다른 기기로 옮길 때 쓰세요.</div></div></details>
   </div>
-  <div class="notice">💾 데이터는 <b>이 기기의 이 브라우저에만</b> 저장됩니다. 기기 간 자동 동기화는 <b>없습니다</b> — 다른 기기로 옮기려면 JSON 내보내기 → 가져오기를 사용하세요. 이 도구는 이미지를 생성하지 않고, 프롬프트를 만들어 복사합니다.</div>
+  <div class="notice">💾 이 기기의 이 브라우저에만 저장돼요. 기기 간 자동 동기화는 없어요.</div>
 </header>
 <nav class="tabs" id="tabs"></nav>
 <div class="layout">
   <main id="tabContent"></main>
   <aside id="panel">
     <section class="card">
-      <div class="card-h"><h2>완성 프롬프트</h2>
-        <div class="seg" id="langSeg"><button data-act="lang" data-val="ko">한국어</button><button data-act="lang" data-val="en">English</button></div>
+      <div class="card-h"><h2>프롬프트</h2>
+        <div class="seg" id="langSeg"><button data-act="lang" data-val="ko" type="button">한국어</button><button data-act="lang" data-val="en" type="button">English</button></div>
       </div>
       <div id="warns"></div>
       <pre class="txt" id="promptOut"></pre>
-      <label class="tgl"><input type="checkbox" data-bind="s:negOn" data-rr="1" id="negOn"><span>네거티브 프롬프트 추가 (기본 꺼짐)</span></label>
-      <div id="negBox"></div>
-      <div class="lbl">첨부 사진</div>
-      <ul class="attach" id="attachInfo"></ul>
-      <details class="help"><summary>사용 안내 · 제한 사항</summary>
+      <div id="attachInfo"></div>
+      <details class="help"><summary>고급 · 도움말</summary>
+        <label class="tgl"><input type="checkbox" data-bind="s:copyWithImage" id="cwi"><span>복사할 때 의상 사진도 함께 넣기</span></label>
+        <label class="tgl"><input type="checkbox" data-bind="s:negOn" id="negOn"><span>네거티브 프롬프트 추가 (기본 꺼짐)</span></label>
+        <div id="negBox"></div>
         <ul>
-          <li>복사 버튼은 한 번만 누르면 됩니다. 브라우저가 지원하면 <b>선택한 의상 사진 + 프롬프트</b>를 클립보드에 함께 넣습니다. 지원하지 않으면 프롬프트만 복사하고 ‘의상 사진 저장’ 버튼과 첨부 안내를 보여 줍니다.</li>
-          <li>클립보드에 사진과 텍스트가 함께 들어가도, <b>붙여넣는 채팅 앱이 둘 중 하나만 받을 수 있습니다.</b> 붙여넣은 뒤 사진이 안 보이면 ‘의상 사진 저장’으로 저장해서 직접 첨부하세요. 이 페이지는 상대 앱이 무엇을 받았는지 알 수 없습니다.</li>
-          <li>포즈 참조 사진·얼굴 참조 사진은 클립보드에 함께 들어가지 않습니다(한 번에 사진 1장). 필요하면 각각 저장해 첨부하세요.</li>
-          <li>영어 출력은 미리 정해 둔 선택지만 번역됩니다. 직접 입력한 설명은 입력한 그대로 들어갑니다(영어로 적으면 영어로 들어갑니다).</li>
-          <li>데이터는 이 브라우저(IndexedDB)에만 저장됩니다. 브라우저 데이터 삭제, 시크릿 모드, Safari의 장기 미사용 정리로 사라질 수 있으니 JSON으로 자주 백업하세요.</li>
-          <li>사진 클립보드 복사는 보통 https 주소나 PC 브라우저에서 직접 연 파일에서 동작합니다. 아이폰 ‘파일’ 앱 미리보기에서는 스크립트가 동작하지 않을 수 있으니 Safari에서 https 주소로 여는 것을 권장합니다.</li>
+          <li>사진+텍스트를 함께 복사해도 붙여넣는 앱이 사진을 못 받을 수 있어요. 그땐 ‘의상 사진 저장’으로 저장해 직접 첨부하세요.</li>
+          <li>영어는 고른 항목만 번역되고, 직접 쓴 글은 그대로 들어가요.</li>
+          <li>브라우저 데이터를 지우면 저장 내용이 사라질 수 있으니 가끔 JSON으로 백업하세요.</li>
         </ul>
         <div class="small" id="capInfo"></div>
       </details>
     </section>
     <div id="copyBar">
       <div id="copyNotice"></div>
+      <div id="barCap"></div>
       <div class="barrow">
-        <button id="miniSel" data-act="goOutfit" type="button"></button>
+        <button id="miniSel" data-act="goOutfit" type="button" aria-label="선택한 의상"></button>
         <button id="copyBtn" class="btn primary" data-act="copy" type="button">📋 프롬프트 복사</button>
+        <button id="savePhotoBtn" class="btn" data-act="saveOutfitPhoto" type="button">의상 사진<br>저장</button>
       </div>
     </div>
   </aside>
@@ -247,33 +275,38 @@ const O={
 const FIELDS=[
  ['color','색','Color','예: 블라우스 흰색, 앞치마 연하늘색, 가슴 리본 검정'],
  ['material','소재','Material','예: 블라우스 면 포플린(광택 없음), 앞치마 얇은 면'],
- ['layer','레이어','Layers','예: 1) 흰 블라우스 2) 그 위 검정 원피스 3) 맨 위 흰 앞치마 — 각각 별개의 옷'],
+ ['fit','핏','Fit','예: 블라우스 여유 있는 퍼프 소매, 원피스 허리선 슬림핏'],
  ['length','길이','Length','예: 원피스 무릎 위 5cm, 앞치마 원피스보다 3cm 짧음, 소매 손목까지'],
- ['neckline','넥라인','Neckline','예: 둥근 피터팬 칼라(흰색)'],
  ['strap','끈','Straps','예: 앞치마 어깨끈 2개(양 어깨, 등 뒤에서 X자로 교차)'],
  ['closure','여밈','Closures','예: 블라우스 앞 중앙 단추 5개, 앞치마 허리 뒤 리본 묶음 1개'],
+ ['layer','레이어','Layers','예: 1) 흰 블라우스 2) 그 위 검정 원피스 3) 맨 위 흰 앞치마 — 각각 별개의 옷'],
  ['deco','장식','Embellishments','예: 칼라 가장자리 흰 레이스, 가슴 중앙 검정 리본 1개'],
+ ['neckline','넥라인','Neckline','예: 둥근 피터팬 칼라(흰색)'],
  ['shoes','신발','Shoes','예: 검정 메리제인 구두(발등 끈 1개), 흰 무릎 양말'],
  ['acc','액세서리','Accessories','예: 흰 레이스 머리띠 1개(정수리), 손목 커프스 2개(양 손목)']
 ];
 const DICT={'한국인':'Korean','일본인':'Japanese','중국인':'Chinese','대만인':'Taiwanese','미국인':'American','영국인':'British','프랑스인':'French','이탈리아인':'Italian','러시아인':'Russian','태국인':'Thai','베트남인':'Vietnamese','여성':'woman','남성':'man','10대 후반':'late teens','20대 초반':'early 20s','20대 중반':'mid 20s','20대 후반':'late 20s','30대 초반':'early 30s','30대':'30s','40대':'40s','50대':'50s','슬림':'slim','마른 체형':'slender build','보통 체형':'average build','글래머러스':'curvy','근육질':'athletic, muscular build','통통한 체형':'plump build'};
 const CLS={mannequin:'마네킹',worn:'인물 착용'};
-const TABS=[['model','모델'],['outfit','의상'],['pose','포즈·구도'],['expr','표정'],['bg','배경'],['shot','촬영']];
+const TABS=[['model','모델'],['outfit','의상'],['pose','포즈·구도'],['bg','배경'],['shot','촬영']];
 
 /* ================= 상태 ================= */
-function newModel(name){return {id:uid(),name:name||'새 모델',gender:'',nationality:'',age:'',hair:'',skin:'',bodyOverall:'',bodyUpper:'',bodyWaist:'',bodyLegs:'',height:'',features:'',faceRef:false,facePhotoId:null,nameInPrompt:false}}
+function newModel(name){return {id:uid(),name:name||'새 모델',gender:'',nationality:'',age:'',hair:'',skin:'',face:'',makeup:'',lockFace:true,lockMakeup:true,bodyOverall:'',bodyUpper:'',bodyWaist:'',bodyLegs:'',height:'',features:'',faceRef:false,facePhotoId:null,nameInPrompt:false}}
 function defaultState(){
  const m=newModel('모델 1');
- return {v:1,tab:'model',models:[m],selModel:m.id,
+ return {v:2,tab:'model',models:[m],selModel:m.id,
   cats:{mannequin:['원피스','상의','하의','세트','아우터','유니폼·코스튬'],worn:['데일리','오피스','드레스','유니폼·코스튬','스트리트','홈웨어']},
   outfits:[],selOutfit:null,extraShoes:'',extraAcc:'',
   poses:[],pose:{mode:'icon',icon:'stand',personId:null,text:'',dir:'none',hands:'',feet:'',frame:'none'},
+  cut:{hair:''},
   expr:'none',exprCustom:'',gaze:'none',
   place:'studio_white',placeCustom:'',situation:'none',situationCustom:'',
   shot:{range:'full',ratio:'4:5',angle:'eye',distance:'none',lens:'none',persp:'none',dof:'none',light:'none',style:'1'},
   lang:'ko',negOn:false,negText:'',copyWithImage:true,
   ui:{outfitCls:'mannequin',outfitCat:'all'}};
 }
+const TAB_KEYS=['model','outfit','pose','bg','shot'];
+/* 마이그레이션(v1→v2): 데이터를 지우지 않고 새 구조로 옮김. 표정·시선은 그대로 state.expr/gaze(포즈·구도 탭),
+   카메라·조명은 그대로 state.shot(촬영 탭), 모델의 '기타 얼굴 특징(features)'은 '이목구비(face)'로 이동, 예전 '표정' 탭은 포즈·구도로 연결 */
 function normalize(s){
  const d=defaultState(); if(!s||typeof s!=='object')return d;
  const r=Object.assign(d,s);
@@ -281,10 +314,13 @@ function normalize(s){
  r.pose=Object.assign(defaultState().pose,s.pose||{});
  r.ui=Object.assign(defaultState().ui,s.ui||{});
  r.cats=Object.assign(defaultState().cats,s.cats||{});
+ r.cut=Object.assign({hair:''},s.cut||{});
+ if(!TAB_KEYS.includes(r.tab))r.tab=(r.tab==='expr')?'pose':'model';
  if(!Array.isArray(r.models)||!r.models.length){const m=newModel('모델 1');r.models=[m];r.selModel=m.id}
- r.models=r.models.map(m=>Object.assign(newModel(),m));
+ r.models=r.models.map(m0=>{const m=Object.assign(newModel(),m0);if(!(m.face||'').trim()&&(m.features||'').trim()){m.face=m.features;m.features=''}return m});
  r.outfits=(Array.isArray(r.outfits)?r.outfits:[]).map(o=>Object.assign({id:uid(),cls:'mannequin',cat:'',name:'',desc:'',fields:{},photoId:null},o,{fields:Object.assign({},o.fields||{})}));
  r.poses=Array.isArray(r.poses)?r.poses:[];
+ r.v=2;
  return r;
 }
 let state=defaultState();
@@ -360,36 +396,36 @@ function outfitBody(lang,o){
  const en=lang==='en',t=(a,b)=>en?b:a;const L=[];const P=state.pose;
  if(o){
   const has=!!(o.photoId&&IMG.has(o.photoId));
-  L.push(t('의상명','Outfit name')+": '"+(o.name||t('이름 없음','untitled'))+"'");
-  L.push('- '+(has?t('첨부한 의상 사진과 아래 설명이 옷의 유일한 기준입니다.','The attached outfit photo and the description below are the only reference for the clothing.'):t('아래 설명이 옷의 유일한 기준입니다.','The description below is the only reference for the clothing.')));
-  if(has&&o.cls==='mannequin')L.push('- '+t('의상 사진은 마네킹 착용 사진입니다. 마네킹은 그리지 말고 같은 옷을 모델이 입은 모습으로 표현합니다.','The outfit photo shows the clothes on a mannequin; do not draw the mannequin — show the exact same clothes worn by the model.'));
-  if(has&&o.cls==='worn')L.push('- '+t('의상 사진 속 인물의 얼굴·헤어·체형·자세는 가져오지 않고 옷만 참고합니다.','Use only the clothing from the outfit photo; do not copy that person\'s face, hair, body or pose.'));
-  if(P.mode==='person'&&curPoseRef())L.push('- '+t('포즈 참조 사진에 있는 옷·신발은 가져오지 않습니다.','Do not take any clothing or shoes from the pose reference photo.'));
-  L.push('- '+t('따로 입는 옷(예: 블라우스와 앞치마)은 각각 별개의 옷으로 유지하고 하나의 원피스로 합치지 않습니다.','Keep separately worn garments (e.g. a blouse and an apron) as separate pieces; do not merge them into a single dress.'));
-  L.push('- '+t('사진이나 설명에 없는 디테일(장식, 무늬, 로고, 추가 액세서리 등)은 만들지 않습니다. 색·개수·위치는 적힌 그대로 유지합니다.','Do not add any detail that is not visible in the photo or written below (no extra trims, patterns, logos or accessories). Keep colors, counts and positions exactly as written.'));
+  L.push(t('의상명','Outfit')+": '"+(o.name||t('이름 없음','untitled')).replace(/\s*\n\s*/g,' ')+"'");
+  let ref=has?t('기준: 의상 사진(첨부 시)과 아래 설명','Reference: the outfit photo (if attached) and the description below'):t('기준: 아래 설명','Reference: the description below');
+  if(has&&o.cls==='mannequin')ref+=t(' — 마네킹은 그리지 말고 같은 옷을 모델이 입은 모습으로',' — do not draw the mannequin; show the same clothes worn by the model');
+  if(has&&o.cls==='worn')ref+=t(' — 사진 속 인물의 얼굴·체형·자세는 가져오지 말고 옷만',' — take only the clothing, not the person\'s face, body or pose');
+  L.push(ref);
+  const rules=[t('따로 입는 옷은 각각 별개로 유지(예: 블라우스와 앞치마를 원피스 한 벌로 합치지 않음)','keep separately worn garments separate (e.g. do not merge a blouse and an apron into one dress)'),t('아래에 없는 신발·소품·디테일은 추가하지 않음','add no shoes, props or details that are not listed below')];
+  if(P.mode==='person'&&curPoseRef())rules.push(t('포즈 사진의 옷·신발은 사용하지 않음','use no clothing or shoes from the pose photo'));
+  L.push(t('규칙: ','Rules: ')+rules.join('; '));
   const desc=(o.desc||'').replace(/\s+$/,'').replace(/^\s*\n/,'');
   if(desc.trim())L.push(t('전체 설명:','Full description:')+'\n'+desc);
   for(const [k,ko,enl] of FIELDS){const v=(o.fields&&o.fields[k]||'').replace(/\s+$/,'');if(v.trim())L.push((en?enl:ko)+': '+v.replace(/^\s+/,''))}
  }
- if((state.extraShoes||'').trim())L.push(t('추가 지정 신발','Additional shoes')+': '+state.extraShoes.trim());
- if((state.extraAcc||'').trim())L.push(t('추가 지정 장신구·액세서리','Additional jewelry/accessories')+': '+state.extraAcc.trim());
+ if((state.extraShoes||'').trim())L.push(t('지정 신발','Specified shoes')+': '+state.extraShoes.trim());
+ if((state.extraAcc||'').trim())L.push(t('지정 장신구·액세서리','Specified jewelry/accessories')+': '+state.extraAcc.trim());
  return L.join('\n');
 }
 function buildPrompt(lang){
  const en=lang==='en',t=(a,b)=>en?b:a;
- const lab=o=>o?(en?o.en:o.ko):'';
+ const lab=o=>(o&&o.k!=='none')?(en?o.en:o.ko):'';
  const shortL=o=>lab(o).replace(/\s*\([^)]*\)/g,'').trim();
  const tr=v=>{v=(v||'').trim();return en&&DICT[v]?DICT[v]:v};
  const m=curModel(),o=curOutfit(),sh=state.shot,P=state.pose;
  const range=opt(O.range,sh.range);const vis=range?range.vis:4;
  const S=[];
- // 모델
  const whoP=m?[tr(m.nationality),tr(m.age),tr(m.gender)].filter(Boolean):[];
  const who=(whoP.join(' ')+' '+t('모델','model')).trim();
  // 포즈
  let poseDesc='',poseShort='';const pr=curPoseRef();
  if(P.mode==='icon'){const pi=opt(O.poseIcons,P.icon);if(pi){poseDesc=en?pi.en:pi.kd;poseShort=en?pi.es:pi.ko+' 포즈'}}
- else if(P.mode==='person'&&pr){poseDesc=t('첨부한 포즈 참조 사진의 자세를 그대로 따름 — 몸 방향·팔·다리 위치만 참고하고, 그 사진 속 옷·신발·헤어·얼굴·배경은 가져오지 않음','Follow the posture in the attached pose reference photo — use it only for body direction and arm/leg positions; do not take clothing, shoes, hair, face or background from it');if((pr.note||'').trim())poseDesc+='; '+t('포즈 메모','Pose note')+': '+pr.note.trim();poseShort=t('포즈 참조 사진의 자세','pose from the reference photo')}
+ else if(P.mode==='person'&&pr){poseDesc=t('포즈 참조 사진의 자세만 따름(옷·신발·헤어·얼굴·배경은 사용하지 않음)','Follow only the posture of the pose reference photo (no clothing, shoes, hair, face or background from it)');if((pr.note||'').trim())poseDesc+='; '+t('메모','note')+': '+pr.note.trim();poseShort=t('포즈 참조 사진의 자세','pose from the reference photo')}
  else if(P.mode==='text'&&(P.text||'').trim()){poseDesc=P.text.trim();poseShort=t('지정 포즈','custom pose')}
  // 환경
  const place=state.place==='custom'?(state.placeCustom||'').trim():lab(opt(O.place,state.place));
@@ -397,32 +433,36 @@ function buildPrompt(lang){
  const sit=state.situation==='custom'?(state.situationCustom||'').trim():lab(opt(O.situation,state.situation));
  const expr=state.expr==='custom'?(state.exprCustom||'').trim():lab(opt(O.expr,state.expr));
  const style=opt(O.style,sh.style);
- // [요약]
+ // [요약] 한 줄
  const sum=[who];
- if(o)sum.push(en?'wearing the "'+(o.name||'untitled')+'" outfit':"'"+(o.name||'이름 없음')+"' 의상 착용");
+ if(o)sum.push(en?'wearing the "'+(o.name||'untitled').replace(/\s*\n\s*/g,' ')+'" outfit':"'"+(o.name||'이름 없음').replace(/\s*\n\s*/g,' ')+"' 의상 착용");
  if(poseShort)sum.push(poseShort);
  if(placeS)sum.push(en?'at '+placeS:placeS);
  if(sit)sum.push(sit);
  if(range)sum.push(shortL(range));
  if(style)sum.push(en?style.es:style.ko);
- S.push([t('요약','Summary'),sum.join(', ')]);
- // [외모]
- const ap=[];
+ S.push([t('요약','Summary'),sum.join(', ').replace(/\s*\n\s*/g,' ')]);
+ // [외모]: 첫 줄=외형, 둘째 줄=체형(보이는 범위만, 얼굴 클로즈업이면 생략)
+ const ap=[];let bodyLine='';
  if(m){
+  const fx=(on)=>on?t(' (고정: 모든 컷 동일)',' (fixed: identical in every shot)'):'';
   if(m.nameInPrompt&&(m.name||'').trim())ap.push(t('이름','Name')+': '+m.name.trim());
   if(whoP.length)ap.push(whoP.join(' '));
-  if((m.hair||'').trim())ap.push(t('헤어','Hair')+': '+tr(m.hair));
+  const hair=((state.cut&&state.cut.hair)||'').trim()||(m.hair||'').trim();
+  if(hair)ap.push(t('헤어','Hair')+': '+tr(hair));
   if((m.skin||'').trim())ap.push(t('피부','Skin')+': '+tr(m.skin));
-  if((m.features||'').trim())ap.push(t('얼굴·외형 특징','Features')+': '+m.features.trim());
-  if(vis>=1&&(m.bodyOverall||'').trim())ap.push(t('체형','Body type')+': '+tr(m.bodyOverall));
-  if(vis>=1&&(m.bodyUpper||'').trim())ap.push(t('상체','Upper body')+': '+tr(m.bodyUpper));
-  if(vis>=2&&(m.bodyWaist||'').trim())ap.push(t('허리·골반','Waist/hips')+': '+tr(m.bodyWaist));
-  if(vis>=3&&(m.bodyLegs||'').trim())ap.push(t('다리','Legs')+': '+tr(m.bodyLegs));
-  if(vis>=4&&(m.height||'').trim())ap.push(t('키','Height')+': '+tr(m.height));
-  if(m.faceRef&&m.facePhotoId&&IMG.has(m.facePhotoId))ap.push(t('얼굴: 첨부한 대표 얼굴 사진과 같은 얼굴 (얼굴 생김새만 참고)','Face: same face as the attached face reference photo (facial features only)'));
+  if((m.face||'').trim())ap.push(t('이목구비','Facial features')+fx(m.lockFace)+': '+m.face.trim());
+  if((m.makeup||'').trim())ap.push(t('메이크업','Makeup')+fx(m.lockMakeup)+': '+m.makeup.trim());
+  if(m.faceRef&&m.facePhotoId&&IMG.has(m.facePhotoId))ap.push(t('얼굴: 대표 얼굴 사진과 같은 얼굴(생김새만 참고)','Face: same face as the face reference photo (facial features only)'));
+  const bp=[];
+  if(vis>=1&&(m.bodyOverall||'').trim())bp.push(tr(m.bodyOverall));
+  if(vis>=1&&(m.bodyUpper||'').trim())bp.push(t('상체 ','upper body ')+tr(m.bodyUpper));
+  if(vis>=2&&(m.bodyWaist||'').trim())bp.push(t('허리·골반 ','waist/hips ')+tr(m.bodyWaist));
+  if(vis>=3&&(m.bodyLegs||'').trim())bp.push(t('다리 ','legs ')+tr(m.bodyLegs));
+  if(vis>=4&&(m.height||'').trim())bp.push(t('키 ','height ')+tr(m.height));
+  if(bp.length)bodyLine=t('체형','Body type')+': '+bp.join(', ');
  }
- S.push([t('외모','Appearance'),ap.join('; ')]);
- // [의상·액세서리]
+ S.push([t('외모','Appearance'),[ap.join('; '),bodyLine].filter(Boolean).join('\n')]);
  S.push([t('의상·액세서리','Outfit & Accessories'),outfitBody(lang,o)]);
  // [포즈]
  const po=[];if(poseDesc)po.push(poseDesc);
@@ -441,7 +481,6 @@ function buildPrompt(lang){
  // [카메라·조명]
  const cam=[];for(const [k,list] of [['distance',O.distance],['lens',O.lens],['persp',O.persp],['dof',O.dof],['light',O.light]]){const x=opt(list,sh[k]);if(x&&x.k!=='none')cam.push((k==='light'?t('조명: ','Lighting: '):'')+lab(x))}
  S.push([t('카메라·조명','Camera & Lighting'),cam.join('; ')]);
- // [이미지 스타일]
  S.push([t('이미지 스타일','Image Style'),style?lab(style):'']);
  let out=S.filter(s=>s[1]&&s[1].trim()).map(s=>'['+s[0]+'] '+s[1]).join('\n\n');
  if(state.negOn&&(state.negText||'').trim())out+='\n\n['+t('네거티브','Negative')+'] '+state.negText.trim();
@@ -452,44 +491,55 @@ function buildPrompt(lang){
 function chipRow(key,list,cur){return '<div class="chips">'+list.map(x=>'<button type="button" class="chip '+(String(cur)===String(x.k)?'on':'')+'" data-act="pick" data-key="'+key+'" data-val="'+esc(x.k)+'">'+esc(x.ko)+'</button>').join('')+'</div>'}
 function fld(bind,label,val,ph,extra){return '<label class="fld"><span>'+label+'</span><input type="text" data-bind="'+bind+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'" '+(extra||'')+'></label>'}
 function area(bind,label,val,ph,cls){return '<label class="fld"><span>'+label+'</span><textarea class="'+(cls||'')+'" data-bind="'+bind+'" placeholder="'+esc(ph||'')+'">'+esc(val)+'</textarea></label>'}
+function sel(bind,label,list,cur){return '<label class="fld"><span>'+label+'</span><select data-bind="'+bind+'">'+list.map(x=>'<option value="'+esc(x.k)+'" '+(String(cur)===String(x.k)?'selected':'')+'>'+esc(x.ko)+'</option>').join('')+'</select></label>'}
+function tgl(bind,label,on,rr){return '<label class="tgl"><input type="checkbox" data-bind="'+bind+'"'+(rr?' data-rr="1"':'')+(on?' checked':'')+'><span>'+label+'</span></label>'}
 function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l],i)=>'<button type="button" class="'+(state.tab===k?'on':'')+'" data-act="tab" data-tab="'+k+'"><span class="n">'+(i+1)+'</span>'+l+'</button>').join('')}
+function outfitSaved(o){
+ let h='';
+ if((o.desc||'').trim())h+='<div class="odesc">'+esc(o.desc)+'</div>';
+ const rows=FIELDS.filter(f=>(o.fields[f[0]]||'').trim());
+ if(rows.length)h+='<dl class="ofl">'+rows.map(f=>'<dt>'+f[1]+'</dt><dd>'+esc(o.fields[f[0]])+'</dd>').join('')+'</dl>';
+ return h||'<div class="small">저장된 설명이 없어요. ‘수정’에서 적어 주세요.</div>';
+}
 
 function tabModel(){
  const m=curModel();
- let h='<section class="card"><div class="card-h"><h2>모델</h2><button class="btn" data-act="addModel" type="button">+ 새 모델</button></div><p class="hint">선택한 모델의 외형이 [외모]에 들어갑니다. 입력 내용은 이 브라우저에 자동 저장됩니다.</p><div class="mlist">';
+ let h='<section class="card"><div class="card-h"><h2>모델</h2><button class="btn" data-act="addModel" type="button">+ 새 모델</button></div><div class="mlist">';
  for(const x of state.models){const u=x.faceRef?imgURL(x.facePhotoId):null;h+='<button type="button" class="mbtn '+(x.id===state.selModel?'on':'')+'" data-act="selModel" data-id="'+x.id+'">'+(u?'<img src="'+u+'" alt="">':'<span class="av">👤</span>')+'<span>'+esc(x.name||'이름 없음')+'</span></button>'}
  h+='</div></section>';
  if(!m)return h;
- h+='<section class="card"><h3>모델 정보 수정 — <span id="mTitle">'+esc(m.name||'이름 없음')+'</span></h3><div class="fgrid">'+
-  fld('m:name','이름',m.name,'예: 하나')+fld('m:gender','성별 (선택)',m.gender,'예: 여성','list="dl-gender"')+fld('m:nationality','국적',m.nationality,'예: 한국인','list="dl-nat"')+fld('m:age','연령',m.age,'예: 20대 초반','list="dl-age"')+'</div>'+
-  fld('m:hair','헤어',m.hair,'예: 어깨 길이 흑발 스트레이트, 일자 앞머리')+fld('m:skin','피부',m.skin,'예: 밝은 웜톤 피부')+
-  '<fieldset class="sub"><legend>체형 — 촬영 범위에 보이는 부분만 프롬프트에 들어갑니다</legend>'+
-  fld('m:bodyOverall','전체 체형 (바스트샷부터)',m.bodyOverall,'예: 슬림','list="dl-body"')+fld('m:bodyUpper','상체·어깨·팔 (바스트샷부터)',m.bodyUpper,'예: 좁은 어깨, 가는 팔')+fld('m:bodyWaist','허리·골반 (웨이스트샷부터)',m.bodyWaist,'예: 잘록한 허리')+fld('m:bodyLegs','다리 (니샷부터)',m.bodyLegs,'예: 길고 곧은 다리')+fld('m:height','키 (풀샷·와이드)',m.height,'예: 168cm')+'</fieldset>'+
-  fld('m:features','기타 얼굴·외형 특징 (선택)',m.features,'예: 내추럴 메이크업, 왼쪽 눈 밑 작은 점')+
-  '<label class="tgl"><input type="checkbox" data-bind="m:nameInPrompt" '+(m.nameInPrompt?'checked':'')+'><span>프롬프트에 모델 이름 넣기</span></label>'+
-  '<label class="tgl"><input type="checkbox" id="faceRef" data-bind="m:faceRef" data-rr="1" '+(m.faceRef?'checked':'')+'><span>대표 얼굴 참조 사용 (기본 OFF)</span></label>';
+ const bodyOpen=[m.bodyUpper,m.bodyWaist,m.bodyLegs,m.height].some(v=>(v||'').trim());
+ h+='<section class="card"><div class="fgrid">'+
+  fld('m:name','이름',m.name,'예: 하나')+fld('m:gender','성별',m.gender,'예: 여성','list="dl-gender"')+fld('m:nationality','국적',m.nationality,'예: 한국인','list="dl-nat"')+fld('m:age','연령',m.age,'예: 20대 초반','list="dl-age"')+'</div>'+
+  fld('m:skin','피부',m.skin,'예: 밝은 웜톤 피부')+
+  '<div class="lk">'+fld('m:face','이목구비',m.face,'예: 둥근 얼굴형, 쌍꺼풀 있는 큰 눈, 낮은 코, 작은 입')+tgl('m:lockFace','고정',m.lockFace)+'</div>'+
+  '<div class="lk">'+fld('m:makeup','메이크업',m.makeup,'예: 내추럴 코랄 립, 연한 브라운 아이섀도')+tgl('m:lockMakeup','고정',m.lockMakeup)+'</div>'+
+  '<p class="hint">‘고정’을 켜면 프롬프트에 모든 컷 동일하게 유지한다고 적혀요.</p>'+
+  fld('m:hair','헤어 (기본값 — 컷마다 포즈·구도 탭에서 바꿀 수 있어요)',m.hair,'예: 어깨 길이 흑발 스트레이트, 일자 앞머리')+
+  fld('m:bodyOverall','체형 (한 줄로 [외모]에 들어가요. 얼굴 클로즈업이면 빠져요)',m.bodyOverall,'예: 슬림','list="dl-body"')+
+  '<details class="sub2"'+(bodyOpen?' open':'')+'><summary>부위별 체형 (선택)</summary>'+fld('m:bodyUpper','상체·어깨·팔 (바스트샷부터)',m.bodyUpper,'예: 좁은 어깨, 가는 팔')+fld('m:bodyWaist','허리·골반 (웨이스트샷부터)',m.bodyWaist,'예: 잘록한 허리')+fld('m:bodyLegs','다리 (니샷부터)',m.bodyLegs,'예: 길고 곧은 다리')+fld('m:height','키 (풀샷부터)',m.height,'예: 168cm')+'</details>'+
+  '<details class="sub2"'+(m.faceRef||m.nameInPrompt?' open':'')+'><summary>더보기 · 얼굴 사진 참조 · 복제/삭제</summary>'+
+  tgl('m:faceRef','대표 얼굴 사진 참조 (기본 OFF — 끄면 프롬프트에 언급하지 않아요)',m.faceRef,true);
  if(m.faceRef){const u=imgURL(m.facePhotoId);
-  h+='<div class="selbox"><div class="ph">'+(u?'<img src="'+u+'" alt="얼굴 사진">':'<div class="empty" style="aspect-ratio:3/4;display:grid;place-items:center">사진 없음</div>')+'</div><div><p class="hint">켜면 [외모]에 ‘첨부한 대표 얼굴 사진과 같은 얼굴’ 문구가 들어갑니다. 얼굴 사진은 클립보드에 함께 들어가지 않으니 채팅에 직접 첨부해야 합니다.</p><div class="row"><button type="button" class="btn" data-act="pickFace">📷 얼굴 사진 '+(u?'변경':'선택')+'</button>'+(u?'<button type="button" class="btn" data-act="saveFace">얼굴 사진 저장</button><button type="button" class="btn danger" data-act="delFace">사진 삭제</button>':'')+'</div></div></div>'}
- h+='<div class="row end"><button type="button" class="btn" data-act="dupModel">복제</button><button type="button" class="btn danger" data-act="delModel">이 모델 삭제</button></div></section>';
+  h+='<div class="selbox"><div class="ph">'+(u?'<img src="'+u+'" alt="얼굴 사진">':'<div class="empty" style="aspect-ratio:3/4;display:grid;place-items:center">사진 없음</div>')+'</div><div><div class="row"><button type="button" class="btn sm" data-act="pickFace">📷 얼굴 사진 '+(u?'변경':'선택')+'</button>'+(u?'<button type="button" class="btn sm" data-act="saveFace">저장</button><button type="button" class="btn danger sm" data-act="delFace">삭제</button>':'')+'</div><p class="hint">얼굴 사진은 클립보드에 함께 들어가지 않아요. 채팅에 직접 첨부하세요.</p></div></div>'}
+ h+=tgl('m:nameInPrompt','프롬프트에 모델 이름 넣기',m.nameInPrompt)+
+  '<div class="row end"><button type="button" class="btn sm" data-act="dupModel">이 모델 복제</button><button type="button" class="btn danger sm" data-act="delModel">이 모델 삭제</button></div></details></section>';
  return h;
 }
 function catsOf(cls){const list=state.cats[cls]||[];const extra=[...new Set(state.outfits.filter(o=>o.cls===cls&&o.cat&&!list.includes(o.cat)).map(o=>o.cat))];const unc=state.outfits.some(o=>o.cls===cls&&!o.cat);return {list,extra,unc}}
 function tabOutfit(){
  const u=state.ui,cls=u.outfitCls;const {list,extra,unc}=catsOf(cls);
- let h='<section class="card"><div class="card-h"><h2>의상</h2><div class="row" style="margin:0"><button type="button" class="btn primary" data-act="addOutfit">+ 의상 추가</button><button type="button" class="btn" data-act="editCats">카테고리 편집</button></div></div>'+
- '<p class="hint">썸네일을 누르면 촬영에 쓸 의상으로 선택됩니다. 이 화면에서 사진을 붙여넣으면(Ctrl/⌘+V) 새 의상으로 추가됩니다.</p>'+
+ let h='<section class="card"><div class="card-h"><h2>의상</h2><div class="row" style="margin:0"><button type="button" class="btn primary" data-act="addOutfit">+ 의상 추가</button><button type="button" class="btn" data-act="editCats">카테고리</button></div></div>'+
+ '<p class="hint">썸네일을 누르면 선택돼요. 사진은 붙여넣기(Ctrl/⌘+V)로도 추가할 수 있어요.</p>'+
  '<div class="seg">'+Object.entries(CLS).map(([k,l])=>'<button type="button" class="'+(cls===k?'on':'')+'" data-act="outfitCls" data-val="'+k+'">'+l+' ('+state.outfits.filter(o=>o.cls===k).length+')</button>').join('')+'</div>'+
  '<div class="chips">'+['all',...list,...extra,...(unc?['__unc']:[])].map(c=>'<button type="button" class="chip '+(u.outfitCat===c?'on':'')+'" data-act="outfitCat" data-val="'+esc(c)+'">'+(c==='all'?'전체':c==='__unc'?'미분류':esc(c))+'</button>').join('')+'</div>';
+ const so=curOutfit();
+ if(so)h+='<div class="selline">선택됨: <b>'+esc(so.name||'이름 없음')+'</b><button type="button" class="btn sm" data-act="unselOutfit">해제</button></div>';
  const items=state.outfits.filter(o=>o.cls===cls&&(u.outfitCat==='all'||(u.outfitCat==='__unc'?!o.cat:o.cat===u.outfitCat)));
- if(!items.length)h+='<div class="empty">아직 의상이 없습니다. ‘+ 의상 추가’를 누르거나 사진을 붙여넣으세요.</div>';
+ if(!items.length)h+='<div class="empty">아직 의상이 없어요. ‘+ 의상 추가’를 누르거나 사진을 붙여넣으세요.</div>';
  else{h+='<div class="grid">';for(const o of items){const src=imgURL(o.photoId);h+='<div class="ocard '+(o.id===state.selOutfit?'on':'')+'"><button type="button" class="othumb" data-act="selOutfit" data-id="'+o.id+'"><div class="im">'+(src?'<img src="'+src+'" alt="" loading="lazy">':'사진 없음')+'</div><span class="nm">'+esc(o.name||'이름 없음')+'</span><span class="ct">'+esc(o.cat||'미분류')+'</span></button><span class="chk">✓ 선택됨</span><button type="button" class="oedit" data-act="editOutfit" data-id="'+o.id+'">수정</button></div>'}h+='</div>'}
- h+='</section>';
- const o=curOutfit();
- h+='<section class="card"><h3>선택한 의상</h3>';
- if(o){const src=imgURL(o.photoId);h+='<div class="selbox"><div class="ph">'+(src?'<img src="'+src+'" alt="">':'<div class="empty">사진 없음</div>')+'</div><div style="min-width:0;flex:1"><div class="nm">'+esc(o.name||'이름 없음')+'</div><div class="small">'+CLS[o.cls]+' · '+esc(o.cat||'미분류')+'</div><div class="row"><button type="button" class="btn sm" data-act="editOutfit" data-id="'+o.id+'">수정</button>'+(src?'<button type="button" class="btn sm" data-act="saveOutfitPhoto">의상 사진 저장</button>':'')+'<button type="button" class="btn sm" data-act="unselOutfit">선택 해제</button></div></div></div><div class="lbl">프롬프트에 그대로 들어가는 의상 내용</div><pre class="txt" id="outfitPreview">'+esc(outfitBody(state.lang,o))+'</pre>'}
- else h+='<div class="empty">선택한 의상이 없습니다. 위 썸네일을 눌러 선택하세요.</div>';
- h+='<fieldset class="sub"><legend>이번 촬영에 추가로 지정 (선택)</legend>'+fld('s:extraShoes','추가 신발',state.extraShoes,'의상에 없는 신발을 지정할 때만')+fld('s:extraAcc','추가 장신구·액세서리',state.extraAcc,'예: 은색 작은 귀걸이 2개(양쪽 귀)')+'</fieldset>'+
- '<label class="tgl"><input type="checkbox" data-bind="s:copyWithImage" '+(state.copyWithImage?'checked':'')+'><span>복사할 때 의상 사진도 함께 넣기 (브라우저가 지원할 때)</span></label><p class="hint">붙여넣는 채팅이 사진+텍스트 동시 붙여넣기를 지원하지 않아 텍스트가 빠진다면 이 옵션을 끄고, 사진은 따로 첨부하세요.</p></section>';
+ h+='</section>'+
+ '<details class="card sub2"'+(((state.extraShoes||'')+(state.extraAcc||'')).trim()?' open':'')+'><summary>추가 신발·장신구 지정 (선택)</summary>'+fld('s:extraShoes','신발',state.extraShoes,'의상 설명에 없는 신발을 지정할 때만')+fld('s:extraAcc','장신구·액세서리',state.extraAcc,'예: 은색 작은 귀걸이 2개(양쪽 귀)')+'</details>';
  return h;
 }
 function tabPose(){
@@ -497,49 +547,43 @@ function tabPose(){
  let h='<section class="card"><h2>포즈</h2><div class="seg">'+[['icon','아이콘'],['person','인물 사진'],['text','텍스트']].map(([k,l])=>'<button type="button" class="'+(P.mode===k?'on':'')+'" data-act="pick" data-key="pose.mode" data-val="'+k+'">'+l+'</button>').join('')+'</div>';
  if(P.mode==='icon'){h+='<div class="pgrid">'+O.poseIcons.map(x=>'<button type="button" class="pbtn '+(P.icon===x.k?'on':'')+'" data-act="pick" data-key="pose.icon" data-val="'+x.k+'"><span class="ic">'+x.i+'</span>'+esc(x.ko)+'</button>').join('')+'</div>'}
  else if(P.mode==='person'){
-  h+='<p class="hint">포즈 사진은 <b>자세의 기준</b>으로만 씁니다. 프롬프트에 ‘포즈 사진의 옷·신발·헤어·얼굴·배경은 가져오지 않음’이 들어갑니다. 이 화면에서 사진을 붙여넣어도 추가됩니다.</p><div class="row"><button type="button" class="btn primary" data-act="addPose">+ 포즈 사진 추가</button></div>';
-  if(!state.poses.length)h+='<div class="empty">포즈 참조 사진이 없습니다.</div>';
+  h+='<p class="hint">포즈 사진은 자세만 참고해요(옷·신발 제외). 붙여넣기로도 추가돼요.</p><div class="row"><button type="button" class="btn primary" data-act="addPose">+ 포즈 사진 추가</button></div>';
+  if(!state.poses.length)h+='<div class="empty">포즈 참조 사진이 없어요.</div>';
   else{h+='<div class="grid">'+state.poses.map(p=>'<div class="ocard '+(p.id===P.personId?'on':'')+'"><button type="button" class="othumb" data-act="selPose" data-id="'+p.id+'"><div class="im">'+(imgURL(p.photoId)?'<img src="'+imgURL(p.photoId)+'" alt="">':'사진 없음')+'</div><span class="nm">'+esc(p.note||'메모 없음')+'</span></button><span class="chk">✓ 선택됨</span><button type="button" class="oedit" data-act="delPose" data-id="'+p.id+'">삭제</button></div>').join('')+'</div>'}
   const pr=curPoseRef();
-  if(pr)h+=fld('p:note','선택한 포즈 사진 메모 (자세를 글로도 적으면 더 정확)',pr.note,'예: 오른손은 턱 아래, 왼발을 앞으로 반 걸음')+'<div class="row"><button type="button" class="btn sm" data-act="savePosePhoto">포즈 사진 저장</button></div>';
+  if(pr)h+=fld('p:note','선택한 포즈 사진 메모 (선택)',pr.note,'예: 오른손은 턱 아래, 왼발을 앞으로 반 걸음');
  } else h+=area('s:pose.text','포즈 직접 입력',P.text,'예: 의자 등받이에 한 팔을 걸치고 비스듬히 앉아 다리를 꼰 자세','big');
- h+='</section><section class="card"><h3>세부 자세</h3><div class="lbl">몸 방향</div>'+chipRow('pose.dir',O.dir,P.dir)+
-  fld('s:pose.hands','손 위치 (선택)',P.hands,'예: 오른손은 앞치마 주머니에, 왼손은 옆으로 자연스럽게')+fld('s:pose.feet','발 위치 (선택)',P.feet,'예: 왼발을 앞으로 반 걸음, 발끝은 카메라 쪽')+
-  '</section><section class="card"><h3>구도 — 화면 속 인물 위치</h3>'+chipRow('pose.frame',O.frame,P.frame)+'<p class="hint">촬영 범위·비율·앵글은 ‘촬영’ 탭에서 고릅니다.</p></section>';
- return h;
-}
-function tabExpr(){
- let h='<section class="card"><h2>표정</h2><p class="hint">‘지정 안 함’이면 프롬프트에 표정을 넣지 않습니다.</p>'+chipRow('expr',O.expr,state.expr);
- if(state.expr==='custom')h+=fld('s:exprCustom','표정 직접 입력',state.exprCustom,'예: 입꼬리만 살짝 올린 은은한 미소');
- h+='</section><section class="card"><h3>시선</h3>'+chipRow('gaze',O.gaze,state.gaze)+'</section>';
+ h+='<div class="fgrid">'+sel('s:pose.dir','몸 방향',O.dir,P.dir)+sel('s:pose.frame','화면 속 위치',O.frame,P.frame)+'</div>'+
+  '<details class="sub2"'+((P.hands||P.feet)?' open':'')+'><summary>손·발 위치 (선택)</summary>'+fld('s:pose.hands','손',P.hands,'예: 오른손은 앞치마 주머니에')+fld('s:pose.feet','발',P.feet,'예: 왼발을 앞으로 반 걸음')+'</details></section>'+
+  '<section class="card"><h2>이번 컷</h2><p class="hint">머리·표정·시선은 컷마다 바꿔도 모델 설정은 그대로예요. ‘지정 안 함’이면 프롬프트에 안 넣어요.</p>'+
+  fld('s:cut.hair','헤어 (비우면 모델 기본 헤어)',state.cut.hair,'예: 포니테일로 묶음')+
+  '<div class="lbl">표정</div>'+chipRow('expr',O.expr,state.expr)+
+  (state.expr==='custom'?fld('s:exprCustom','표정 직접 입력',state.exprCustom,'예: 입꼬리만 살짝 올린 은은한 미소'):'')+
+  '<div class="lbl">시선</div>'+chipRow('gaze',O.gaze,state.gaze)+'</section>';
  return h;
 }
 function tabBg(){
  let h='<section class="card"><h2>배경 (장소)</h2>'+chipRow('place',O.place,state.place);
  if(state.place==='custom')h+=fld('s:placeCustom','장소 직접 입력',state.placeCustom,'예: 유럽풍 벽돌 건물 앞 계단');
- h+='</section><section class="card"><h2>상황</h2><p class="hint">배경과 별개로 고릅니다. ‘지정 안 함’이면 넣지 않습니다.</p>'+chipRow('situation',O.situation,state.situation);
+ h+='</section><section class="card"><h2>상황</h2>'+chipRow('situation',O.situation,state.situation);
  if(state.situation==='custom')h+=fld('s:situationCustom','상황 직접 입력',state.situationCustom,'예: 꽃다발을 받고 놀란 순간');
  return h+'</section>';
 }
 function tabShot(){
  const sh=state.shot,o=curOutfit();
- let h='<section class="card"><h3>촬영할 의상</h3>';
- if(o){const src=imgURL(o.photoId);h+='<div class="shotsel"><div class="ph">'+(src?'<img src="'+src+'" alt="">':'<div class="empty">사진 없음</div>')+'</div><div><div class="nm">'+esc(o.name||'이름 없음')+'</div><div class="small">'+CLS[o.cls]+' · '+esc(o.cat||'미분류')+'</div><div class="row"><button type="button" class="btn sm" data-act="goOutfit">의상 바꾸기</button></div></div></div>'}
- else h+='<div class="empty">의상이 선택되지 않았습니다. <button type="button" class="btn sm" data-act="goOutfit">의상 고르기</button></div>';
- h+='</section><section class="card"><h2>촬영</h2>'+
-  '<div class="lbl">구도 (촬영 범위)</div>'+chipRow('shot.range',O.range,sh.range)+
+ let h='<section class="card"><div class="card-h"><h2>촬영할 의상</h2><button type="button" class="btn sm" data-act="goOutfit">바꾸기</button></div>';
+ if(o){const src=imgURL(o.photoId);h+='<div class="shotsel"><div class="ph">'+(src?'<img src="'+src+'" alt="">':'<div class="empty">사진 없음</div>')+'</div><div class="shotinfo"><div class="nm">'+esc(o.name||'이름 없음')+'</div><div class="small">'+CLS[o.cls]+' · '+esc(o.cat||'미분류')+'</div>'+outfitSaved(o)+'</div></div>'}
+ else h+='<div class="empty">선택한 의상이 없어요. 위 ‘바꾸기’로 의상을 골라 주세요.</div>';
+ h+='</section><section class="card"><h2>구도</h2>'+
+  '<div class="lbl">촬영 범위</div>'+chipRow('shot.range',O.range,sh.range)+
   '<div class="lbl">비율</div>'+chipRow('shot.ratio',O.ratio,sh.ratio)+
-  '<div class="lbl">앵글</div>'+chipRow('shot.angle',O.angle,sh.angle)+
-  '<div class="lbl">카메라 거리</div>'+chipRow('shot.distance',O.distance,sh.distance)+
-  '<div class="lbl">렌즈</div>'+chipRow('shot.lens',O.lens,sh.lens)+
-  '<div class="lbl">원근</div>'+chipRow('shot.persp',O.persp,sh.persp)+
-  '<div class="lbl">심도</div>'+chipRow('shot.dof',O.dof,sh.dof)+
-  '<div class="lbl">조명·광원</div>'+chipRow('shot.light',O.light,sh.light)+
-  '<div class="lbl">이미지 스타일 (5단계: 실사 → 입체 애니메이션)</div><div class="steps">'+O.style.map(s=>'<button type="button" class="step '+(sh.style===s.k?'on':'')+'" data-act="pick" data-key="shot.style" data-val="'+s.k+'"><b>'+s.k+'</b>'+esc(s.ko)+'</button>').join('')+'</div></section>';
+  '<div class="lbl">앵글</div>'+chipRow('shot.angle',O.angle,sh.angle)+'</section>'+
+  '<section class="card"><h2>카메라·조명</h2><div class="fgrid">'+sel('s:shot.distance','거리',O.distance,sh.distance)+sel('s:shot.lens','렌즈',O.lens,sh.lens)+sel('s:shot.persp','원근',O.persp,sh.persp)+sel('s:shot.dof','심도',O.dof,sh.dof)+sel('s:shot.light','조명·광원',O.light,sh.light)+'</div></section>'+
+  '<section class="card"><h2>이미지 스타일</h2><div class="hint">1 실사 → 5 입체 애니메이션</div><div class="steps">'+O.style.map(s=>'<button type="button" class="step '+(sh.style===s.k?'on':'')+'" data-act="pick" data-key="shot.style" data-val="'+s.k+'"><b>'+s.k+'</b>'+esc(s.ko)+'</button>').join('')+'</div></section>';
  return h;
 }
 function renderTab(){
- const f={model:tabModel,outfit:tabOutfit,pose:tabPose,expr:tabExpr,bg:tabBg,shot:tabShot}[state.tab]||tabModel;
+ const f={model:tabModel,outfit:tabOutfit,pose:tabPose,bg:tabBg,shot:tabShot}[state.tab]||tabModel;
  $('#tabContent').innerHTML=f();
 }
 function canWriteImage(){try{return !!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)&&(typeof ClipboardItem.supports!=='function'||ClipboardItem.supports('image/png'))}catch(e){return false}}
@@ -549,29 +593,25 @@ function updatePrompt(){
  $('#promptOut').textContent=text;
  if(text!==lastPrompt&&copyState.kind!=='idle'&&copyState.text!==text){copyState={kind:'idle',text:''};renderCopyNotice()}
  lastPrompt=text;
- const pv=$('#outfitPreview');if(pv)pv.textContent=outfitBody(state.lang,curOutfit());
  [...document.querySelectorAll('#langSeg button')].forEach(b=>b.classList.toggle('on',b.dataset.val===state.lang));
- $('#negOn').checked=!!state.negOn;
+ $('#negOn').checked=!!state.negOn;$('#cwi').checked=!!state.copyWithImage;
  const nb=$('#negBox');
  if(state.negOn){if(!nb.firstChild)nb.innerHTML=area('s:negText','네거티브 프롬프트',state.negText,'예: 흐릿함, 손가락 기형')}else nb.innerHTML='';
- // 경고
  const W=[];const o=curOutfit(),m=curModel(),P=state.pose;
- if(!o)W.push(['warn','의상이 선택되지 않았습니다. ‘의상’ 탭에서 썸네일을 고르세요.']);
- else if(!o.photoId)W.push(['info','선택한 의상에 사진이 없습니다. 설명만으로 프롬프트를 만듭니다.']);
- if(o&&!((o.desc||'').trim())&&!FIELDS.some(f=>(o.fields[f[0]]||'').trim()))W.push(['warn','의상 설명이 비어 있습니다. 사진에서 확인한 색·소재·개수·위치를 적으면 더 정확해집니다.']);
- if(m&&m.faceRef&&!(m.facePhotoId&&IMG.has(m.facePhotoId)))W.push(['warn','대표 얼굴 참조가 켜져 있지만 얼굴 사진이 없어 프롬프트에 넣지 않았습니다.']);
- if(P.mode==='person'&&!curPoseRef())W.push(['warn','인물 포즈가 선택되었지만 포즈 사진이 선택되지 않았습니다.']);
- if(P.mode==='text'&&!(P.text||'').trim())W.push(['warn','텍스트 포즈가 비어 있습니다.']);
+ if(!o)W.push(['warn','선택한 의상이 없어요. ‘의상’ 탭에서 골라 주세요.']);
+ else if(!((o.desc||'').trim())&&!FIELDS.some(f=>(o.fields[f[0]]||'').trim()))W.push(['warn','의상 설명이 비어 있어요. 사진에서 확인한 내용을 적으면 더 정확해져요.']);
+ if(m&&m.faceRef&&!(m.facePhotoId&&IMG.has(m.facePhotoId)))W.push(['warn','얼굴 사진 참조는 켜져 있지만 사진이 없어 프롬프트에 넣지 않았어요.']);
+ if(P.mode==='person'&&!curPoseRef())W.push(['warn','포즈 사진을 골라 주세요.']);
+ if(P.mode==='text'&&!(P.text||'').trim())W.push(['warn','텍스트 포즈가 비어 있어요.']);
  $('#warns').innerHTML=W.map(([k,t])=>'<div class="msg '+k+'">'+esc(t)+'</div>').join('');
- // 첨부 안내
- const A=[];
- if(o&&o.photoId)A.push('<li><b>의상 사진</b> — '+(state.copyWithImage&&canWriteImage()?'복사 버튼을 누르면 프롬프트와 함께 클립보드에 넣기를 시도합니다.':'자동으로 함께 복사되지 않습니다. 복사 후 ‘의상 사진 저장’으로 저장해 채팅에 첨부하세요.')+'</li>');
- if(P.mode==='person'&&curPoseRef())A.push('<li><b>포즈 참조 사진</b> — 채팅에 직접 첨부하세요. <button type="button" class="btn sm" data-act="savePosePhoto">포즈 사진 저장</button></li>');
- if(m&&m.faceRef&&m.facePhotoId&&IMG.has(m.facePhotoId))A.push('<li><b>얼굴 참조 사진</b> — 채팅에 직접 첨부하세요. <button type="button" class="btn sm" data-act="saveFace">얼굴 사진 저장</button></li>');
- $('#attachInfo').innerHTML=A.join('')||'<li>첨부할 사진 없음</li>';
- // 하단 선택 표시
+ const A2=[];
+ if(P.mode==='person'&&curPoseRef())A2.push('포즈 사진 <button type="button" class="btn sm" data-act="savePosePhoto">저장</button>');
+ if(m&&m.faceRef&&m.facePhotoId&&IMG.has(m.facePhotoId))A2.push('얼굴 사진 <button type="button" class="btn sm" data-act="saveFace">저장</button>');
+ $('#attachInfo').innerHTML=A2.length?'<div class="small attach2">직접 첨부할 사진: '+A2.join(' · ')+'</div>':'';
  const src=o?imgURL(o.photoId):null;
- $('#miniSel').innerHTML=(src?'<img src="'+src+'" alt="">':'<span class="nophoto">'+(o?'사진 없음':'의상<br>미선택')+'</span>')+'<span class="t"><b>'+esc(o?(o.name||'이름 없음'):'의상 미선택')+'</b><small>'+esc((m?m.name:'')+' · '+(state.lang==='en'?'English':'한국어'))+'</small></span>';
+ $('#miniSel').innerHTML=src?'<img src="'+src+'" alt="">':'<span class="nophoto">'+(o?'사진<br>없음':'의상<br>없음')+'</span>';
+ $('#barCap').textContent=o?('의상: '+(o.name||'이름 없음')+(m?' · 모델: '+(m.name||''):'')):'의상을 선택해 주세요';
+ const sb=$('#savePhotoBtn');sb.disabled=!(o&&o.photoId&&IMG.has(o.photoId));
  if(o&&o.photoId&&!PNG.has(o.photoId))getPng(o.photoId).catch(()=>{});
 }
 function renderCopyNotice(){
@@ -580,10 +620,10 @@ function renderCopyNotice(){
  b.textContent=(k==='img'||k==='text')?'✓ 복사 완료':'📋 프롬프트 복사';
  const o=curOutfit();const hasPhoto=!!(o&&o.photoId&&IMG.has(o.photoId));
  let h='';
- if(k==='img')h='<div class="msg ok">✓ 복사 완료 — <b>의상 사진 + 프롬프트</b>를 클립보드에 함께 넣었습니다. 채팅에 붙여넣은 뒤 사진이 안 보이면 사진을 저장해 직접 첨부하세요. <button type="button" class="btn sm" data-act="saveOutfitPhoto">의상 사진 저장</button></div>';
- else if(k==='text'){h='<div class="msg ok">✓ 복사 완료 — <b>프롬프트(텍스트)만</b> 복사했습니다. 의상 사진은 클립보드에 들어가지 않았습니다.</div>';
-  if(hasPhoto)h+='<div class="msg warn">📎 <b>채팅에 사진도 첨부해 주세요.</b> '+esc(copyState.why||'')+' <div class="row"><button type="button" class="btn primary sm" data-act="saveOutfitPhoto">⬇︎ 의상 사진 저장</button></div></div>'}
- else if(k==='fail')h='<div class="msg bad">복사하지 못했습니다. 아래 텍스트를 길게 눌러(또는 Ctrl/⌘+C) 직접 복사하세요.</div><div class="manual"><textarea readonly id="manualCopy">'+esc(copyState.text)+'</textarea></div>'+(hasPhoto?'<div class="msg warn">📎 채팅에 사진도 첨부해 주세요. <button type="button" class="btn sm" data-act="saveOutfitPhoto">⬇︎ 의상 사진 저장</button></div>':'');
+ if(k==='img')h='<div class="msg ok">사진+텍스트를 클립보드에 넣었어요. 붙여넣었을 때 사진이 빠지면 옆의 ‘의상 사진 저장’을 쓰세요.</div>';
+ else if(k==='text'){h='<div class="msg ok">텍스트만 복사했어요.</div>';
+  if(hasPhoto)h+='<div class="msg warn">📎 채팅에 사진도 첨부해 주세요. 옆의 ‘의상 사진 저장’을 쓰세요.'+(copyState.why?' <span class="small">('+esc(copyState.why)+')</span>':'')+'</div>'}
+ else if(k==='fail')h='<div class="msg bad">복사하지 못했어요. 아래 글을 길게 눌러 직접 복사하세요.</div><div class="manual"><textarea readonly id="manualCopy">'+esc(copyState.text)+'</textarea></div>'+(hasPhoto?'<div class="msg warn">📎 채팅에 사진도 첨부해 주세요. 옆의 ‘의상 사진 저장’을 쓰세요.</div>':'');
  if(h)h='<button type="button" class="nclose" data-act="dismissNotice">닫기 ✕</button>'+h;
  el.innerHTML=h;
  const mc=$('#manualCopy');if(mc){mc.focus();mc.select()}
@@ -608,8 +648,8 @@ async function doCopy(){
    const item=new ClipboardItem({'image/png':png,'text/plain':new Blob([text],{type:'text/plain'})});
    await navigator.clipboard.write([item]);
    kind='img';
-  }catch(e){console.warn('이미지+텍스트 복사 실패',e);why='이 브라우저/환경에서 사진 클립보드 복사가 거부되었습니다('+(e&&e.name||'오류')+').'}
- } else if(pid){why=!state.copyWithImage?'사진 함께 넣기 옵션이 꺼져 있습니다.':'이 브라우저는 사진+텍스트 동시 복사를 지원하지 않습니다.'}
+  }catch(e){console.warn('이미지+텍스트 복사 실패',e);why='사진 복사 불가: '+(e&&e.name||'오류')}
+ } else if(pid){why=!state.copyWithImage?'사진 함께 넣기 옵션이 꺼져 있어요':'이 브라우저는 사진+텍스트 동시 복사를 지원하지 않아요'}
  if(!kind){
   let ok=false;
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);ok=true}}catch(e){console.warn('writeText 실패',e)}
@@ -634,13 +674,13 @@ function renderModal(){
   body='<div class="photo-edit"><div class="pv">'+(d.photo?'<img src="'+d.photo+'" alt="의상 사진">':'사진 없음')+'</div><div class="col">'+
    '<button type="button" class="btn primary" data-act="dPhoto">📷 사진 선택·촬영</button>'+
    '<button type="button" class="btn" data-act="dPasteRead">📋 클립보드 사진 가져오기</button>'+
-   '<div class="pastezone" contenteditable="true" data-paste="draft" aria-label="붙여넣기 영역">여기를 탭(길게 누르기)하거나 클릭한 뒤 붙여넣기 · Ctrl/⌘+V</div>'+
+   '<div class="pastezone" contenteditable="true" data-paste="draft" aria-label="붙여넣기 영역">여기를 길게 눌러(또는 클릭 후 Ctrl/⌘+V) 붙여넣기</div>'+
    (d.photo?'<button type="button" class="btn danger sm" data-act="dClearPhoto">사진 제거</button>':'')+'</div></div>'+
    '<div class="fgrid"><label class="fld"><span>분류</span><select data-bind="d:cls" data-rr="1">'+Object.entries(CLS).map(([k,l])=>'<option value="'+k+'" '+(d.cls===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
    '<label class="fld"><span>카테고리</span><select data-bind="d:cat"><option value="">미분류</option>'+cats.map(c=>'<option '+(d.cat===c?'selected':'')+' value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select></label></div>'+
    fld('d:name','의상 이름',d.name,'예: 흰 블라우스 + 검정 원피스 + 흰 앞치마')+
-   area('d:desc','전체 설명 (축약 없이 그대로 프롬프트에 들어갑니다)',d.desc,'사진에서 확인한 의상 전체를 자세히 적으세요. 따로 입는 옷은 각각 적어 주세요.','big')+
-   '<p class="hint">사진에서 확인한 것만 적으세요. 개수와 위치를 함께 적으면 정확해집니다. <b>빈 항목은 프롬프트에 넣지 않습니다.</b></p>'+
+   area('d:desc','전체 설명 (줄이지 않고 그대로 들어가요)',d.desc,'사진에서 확인한 의상 전체. 따로 입는 옷은 각각 적어 주세요.','big')+
+   '<p class="hint">사진에서 확인한 것만, 개수·위치와 함께 적어요. 빈 항목은 프롬프트에서 빠져요.</p>'+
    FIELDS.map(([k,ko,,ph])=>area('d:fields.'+k,ko,d.fields[k]||'',ph)).join('');
   foot=(d.isNew?'':'<button type="button" class="btn danger" data-act="dDelete">삭제</button>')+'<span class="sp"></span><button type="button" class="btn" data-act="mClose">취소</button><button type="button" class="btn primary" data-act="dSave">저장</button>';
  } else if(modal.type==='cats'){
@@ -710,7 +750,7 @@ const A={
  exportJSON:()=>{
   const used=new Set();state.outfits.forEach(o=>o.photoId&&used.add(o.photoId));state.poses.forEach(p=>p.photoId&&used.add(p.photoId));state.models.forEach(m=>m.facePhotoId&&used.add(m.facePhotoId));
   const images={};for(const id of used)if(IMG.has(id))images[id]=IMG.get(id);
-  const data={app:'photo-studio-dashboard',version:1,exportedAt:new Date().toISOString(),state:clone(state),images};
+  const data={app:'photo-studio-dashboard',version:2,exportedAt:new Date().toISOString(),state:clone(state),images};
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   download(new Blob([JSON.stringify(data)],{type:'application/json'}),'photo-studio-backup-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json');
  },
