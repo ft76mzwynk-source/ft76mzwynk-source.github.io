@@ -143,6 +143,8 @@ details.sub2>summary,details.help>summary,details.card>summary{cursor:pointer;fo
 details.card{padding:6px 14px}
 .lk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .lk .tgl{padding:0 0 10px;white-space:nowrap}
+.posedesc{background:var(--acc2);border-radius:10px;padding:8px 11px;font-size:13.5px;margin:0 0 10px}
+.posedesc b{display:block;margin-bottom:3px}
 .selline{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--acc2);border-radius:10px;padding:6px 10px;margin:6px 0 10px;font-size:14px}
 .shotsel{align-items:flex-start}
 .shotsel .ph{width:120px}
@@ -229,20 +231,48 @@ const N={k:'none',ko:'지정 안 함',en:''};
 const CUSTOM={k:'custom',ko:'✏️ 직접 입력',en:''};
 const O={
  poseIcons:[
-  {k:'stand',i:'🧍',ko:'바르게 서기',kd:'정면을 향해 바르게 선 자세',en:'standing straight',es:'standing pose'},
-  {k:'contra',i:'💃',ko:'콘트라포스토',kd:'한쪽 다리에 체중을 싣고 선 자세(콘트라포스토)',en:'contrapposto stance with weight on one leg',es:'contrapposto pose'},
-  {k:'walk',i:'🚶',ko:'걷기',kd:'자연스럽게 걷는 동작',en:'walking naturally mid-stride',es:'walking pose'},
-  {k:'chair',i:'🪑',ko:'의자에 앉기',kd:'의자에 앉은 자세',en:'sitting on a chair',es:'seated pose'},
-  {k:'floor',i:'🧘',ko:'바닥에 앉기',kd:'바닥에 편하게 앉은 자세',en:'sitting casually on the floor',es:'floor-sitting pose'},
-  {k:'lean',i:'🧱',ko:'벽에 기대기',kd:'벽에 등이나 어깨를 기댄 자세',en:'leaning against a wall',es:'leaning pose'},
-  {k:'lookback',i:'↩️',ko:'뒤돌아보기',kd:'몸은 비스듬히 돌리고 어깨 너머로 뒤돌아보는 자세',en:'looking back over the shoulder',es:'looking-back pose'},
-  {k:'hip',i:'💁',ko:'한 손 허리에',kd:'한 손을 허리에 얹고 선 자세',en:'standing with one hand on the hip',es:'hand-on-hip pose'},
-  {k:'cross',i:'🙎',ko:'팔짱 끼기',kd:'팔짱을 끼고 선 자세',en:'standing with arms crossed',es:'arms-crossed pose'},
-  {k:'hair',i:'💇',ko:'머리 만지기',kd:'한 손으로 머리카락을 가볍게 만지는 자세',en:'lightly touching the hair with one hand',es:'hair-touch pose'},
-  {k:'armsup',i:'🙆',ko:'양팔 올리기',kd:'양팔을 머리 위로 올린 자세',en:'both arms raised above the head',es:'arms-up pose'},
-  {k:'kneel',i:'🧎',ko:'무릎 꿇기',kd:'한쪽 또는 양쪽 무릎을 꿇은 자세',en:'kneeling',es:'kneeling pose'},
-  {k:'jump',i:'🤸',ko:'점프',kd:'가볍게 점프하는 순간',en:'caught mid-jump',es:'jumping pose'},
-  {k:'turn',i:'🌀',ko:'빙글 돌기',kd:'제자리에서 빙글 도는 동작',en:'twirling in place',es:'twirling pose'}
+  {k:'stand',i:'🧍',ko:'바르게 서기',es:'standing pose',
+   kd:'정면을 향해 몸을 곧게 펴고 서 있음. 양손은 몸 옆 허벅지 옆에 자연스럽게 내리고 손가락은 가볍게 폄. 양발은 어깨너비로 나란히 바닥에 붙이고, 체중은 양발에 고르게 실음. 머리는 반듯하게 들고 시선은 정면.',
+   en:'Standing upright facing the camera, body straight. Both hands hang naturally beside the thighs with fingers lightly relaxed. Feet parallel and shoulder-width apart, flat on the floor, weight evenly on both feet. Head held straight, gaze forward.'},
+  {k:'contra',i:'💃',ko:'콘트라포스토',es:'contrapposto pose',
+   kd:'정면 또는 살짝 비스듬한 방향. 한쪽 다리(지지 다리)에 체중을 모두 싣고 그쪽으로 골반을 기울인 채 섬. 반대쪽 다리는 무릎을 살짝 굽혀 발끝을 바닥에 가볍게 댐. 한쪽 팔은 머리 위로 부드럽게 올리고 다른 팔은 옆으로 뻗음. 어깨선과 골반선이 반대로 기울어 S자 곡선이 생김.',
+   en:'Facing the camera or slightly angled. Standing with all weight on one supporting leg, the hip tilted toward it. The other knee is softly bent, toes lightly touching the floor. One arm curves gracefully above the head and the other extends to the side. Shoulders and hips tilt in opposite directions, forming an S-curve.'},
+  {k:'walk',i:'🚶',ko:'걷기',es:'walking pose',
+   kd:'몸은 진행 방향을 향해 옆모습 또는 3/4 방향으로 두고 자연스럽게 걷는 중간 동작. 한쪽 다리는 앞으로 내딛어 발뒤꿈치부터 닿고, 다른 다리는 뒤로 뻗어 발끝이 바닥을 밂. 팔은 다리와 반대로 흔들어 앞다리 반대쪽 팔이 앞으로 나옴. 체중은 앞발로 옮겨 가는 중. 머리는 진행 방향을 향함.',
+   en:'Body in profile or a three-quarter view toward the direction of movement, caught mid-stride. One leg steps forward landing heel first; the other extends back pushing off with the toes. Arms swing opposite to the legs. Weight is shifting onto the front foot. Head faces the direction of movement.'},
+  {k:'chair',i:'🪑',ko:'의자에 앉기',es:'seated pose',
+   kd:'의자에 정면 또는 3/4 방향으로 앉아 등을 곧게 폄. 양손은 무릎 위 허벅지에 가지런히 올림. 무릎은 나란히 모으고 두 발은 바닥에 평평하게 댐. 체중은 엉덩이와 허벅지(좌석)에 실림.',
+   en:'Sitting on a chair facing the camera or in a three-quarter view, back straight. Both hands rest neatly on the thighs above the knees. Knees together, both feet flat on the floor. Weight rests on the hips and thighs on the seat.'},
+  {k:'floor',i:'🧘',ko:'바닥에 앉기',es:'floor-sitting pose',
+   kd:'바닥에 책상다리(양반다리)로 앉아 등을 곧게 폄. 양발은 서로 반대쪽 무릎 앞에 포개고, 양손은 무릎 위에 손바닥을 위로 해 올려 엄지와 검지를 맞댐. 체중은 엉덩이와 접은 다리에 실림. 어깨는 힘을 빼고 시선은 정면.',
+   en:'Sitting cross-legged on the floor, back straight. Each foot rests in front of the opposite knee; both hands rest on the knees, palms up, thumb and index finger touching. Weight rests on the hips and folded legs. Shoulders relaxed, gaze forward.'},
+  {k:'lean',i:'🧱',ko:'벽에 기대기',es:'leaning pose',
+   kd:'벽 옆에 서서 한쪽 어깨와 등 윗부분을 벽에 기댐. 벽 쪽 다리는 곧게 펴 체중을 싣고, 바깥쪽 다리는 무릎을 굽혀 발바닥을 벽에 댐(또는 발끝을 바닥에 댐). 양손은 주머니에 넣거나 몸 옆에 자연스럽게 둠. 머리는 벽에 살짝 기대거나 카메라 쪽으로 돌림.',
+   en:'Standing beside a wall, leaning one shoulder and upper back against it. The leg nearest the wall is straight and bears the weight; the outer leg is bent with the sole against the wall (or toes on the floor). Hands in pockets or relaxed at the sides. Head rests lightly on the wall or turns toward the camera.'},
+  {k:'lookback',i:'↩️',ko:'뒤돌아보기',es:'looking-back pose',
+   kd:'몸은 카메라 반대쪽으로 3/4 돌려 등을 보이되, 상체를 비틀고 고개를 어깨 너머로 돌려 카메라를 바라봄. 팔은 몸의 회전을 따라 자연스럽게 둠. 두 발은 몸이 돌아간 방향을 향하고, 체중은 뒤쪽 다리에 실음.',
+   en:'Body turned three-quarters away from the camera, back partly visible, torso twisted and head turned back over the shoulder to look at the camera. Arms follow the rotation naturally. Feet point in the direction the body is turned; weight on the rear leg.'},
+  {k:'hip',i:'💁',ko:'한 손 허리에',es:'hand-on-hip pose',
+   kd:'정면을 향해 섬. 한 손은 손바닥을 허리에 대고 팔꿈치를 옆으로 벌림. 다른 팔은 팔꿈치를 굽혀 손바닥을 위로 하고 옆으로 내밀어 무언가를 소개하는 손짓. 한쪽 다리에 체중을 싣고 반대쪽 무릎은 살짝 굽힘.',
+   en:'Standing facing the camera. One hand rests on the hip, palm against the waist, elbow out to the side. The other arm bends at the elbow and extends to the side, palm up, in a presenting gesture. Weight on one leg, the other knee slightly bent.'},
+  {k:'cross',i:'🙎',ko:'팔짱 끼기',es:'arms-crossed pose',
+   kd:'정면을 향해 섬. 양팔을 가슴 앞에서 교차해 팔짱을 끼고, 양손은 반대쪽 팔 위팔에 얹음. 양발은 어깨너비로 벌리고 체중은 양발에 고르게 실음.',
+   en:'Standing facing the camera. Both arms crossed in front of the chest, each hand resting on the opposite upper arm. Feet shoulder-width apart, weight evenly on both feet.'},
+  {k:'hair',i:'💇',ko:'머리 만지기',es:'hair-touch pose',
+   kd:'정면 또는 살짝 비스듬한 방향. 한쪽 팔을 들어 손끝으로 귀 옆이나 어깨 쪽 머리카락을 가볍게 쓸어 넘기거나 만짐. 다른 팔은 몸 옆에 자연스럽게 내림. 체중은 한쪽 다리에 싣고 고개는 살짝 기울임.',
+   en:'Facing the camera or slightly angled. One arm raised, fingertips lightly brushing or tucking the hair beside the ear or over the shoulder. The other arm hangs naturally at the side. Weight on one leg, head slightly tilted.'},
+  {k:'armsup',i:'🙆',ko:'양팔 올리기',es:'arms-up pose',
+   kd:'정면을 향해 섬. 양팔을 머리 위로 올려 팔로 큰 원을 만들고, 머리 위에서 양손을 맞대 동그라미(O) 모양을 만듦. 양발은 어깨너비로 벌리고 체중은 양발에 고르게 실음. 시선은 정면.',
+   en:'Standing facing the camera. Both arms raised above the head forming a large circle, hands meeting above the head in an O shape. Feet shoulder-width apart, weight evenly on both feet. Gaze forward.'},
+  {k:'kneel',i:'🧎',ko:'무릎 꿇기',es:'kneeling pose',
+   kd:'정면을 향해 두 무릎을 바닥에 대고 꿇어앉음. 엉덩이는 발뒤꿈치 위에 얹고 상체는 곧게 세움. 양손은 허벅지 위에 올림. 발등은 바닥에 대고 체중은 무릎과 발뒤꿈치에 실림.',
+   en:'Kneeling facing the camera with both knees on the floor. Hips rest on the heels, torso upright. Both hands rest on the thighs. Tops of the feet on the floor; weight on the knees and heels.'},
+  {k:'jump',i:'🤸',ko:'점프',es:'jumping pose',
+   kd:'공중으로 가볍게 뛰어오른 순간. 두 발 모두 바닥에서 떨어져 있음. 다리는 옆으로 벌려 한쪽 무릎을 굽히고, 양팔은 균형을 위해 양옆으로 펼침. 몸은 살짝 비틀리고 머리카락은 움직임에 따라 흩날림.',
+   en:'Caught mid-jump in the air, both feet off the ground. Legs spread apart with one knee bent; both arms extended to the sides for balance. Body slightly twisted, hair flowing with the motion.'},
+  {k:'turn',i:'🌀',ko:'빙글 돌기',es:'twirling pose',
+   kd:'제자리에서 빙글 도는 동작. 한쪽 발을 축으로 디디고 다른 발은 가볍게 뗌. 몸은 회전하는 방향으로 비틀고, 팔은 회전을 따라 부드럽게 벌림. 머리카락과 옷자락이 회전에 따라 퍼짐.',
+   en:'Twirling in place. One foot planted as the pivot, the other lightly lifted. Body twists in the direction of rotation, arms softly extended following the spin. Hair and clothing flare out with the rotation.'}
  ],
  dir:[N,{k:'front',ko:'정면',en:'body facing the camera'},{k:'34',ko:'3/4 측면',en:'body in a three-quarter turn'},{k:'side',ko:'측면',en:'body in side profile'},{k:'back',ko:'뒷모습',en:'back to the camera'}],
  frame:[N,{k:'center',ko:'화면 중앙',en:'subject centered in frame'},{k:'left',ko:'화면 왼쪽 1/3',en:'subject on the left third'},{k:'right',ko:'화면 오른쪽 1/3',en:'subject on the right third'}],
@@ -290,7 +320,7 @@ const CLS={mannequin:'마네킹',worn:'인물 착용'};
 const TABS=[['model','모델'],['outfit','의상'],['pose','포즈·구도'],['bg','배경'],['shot','촬영']];
 
 /* ================= 상태 ================= */
-function newModel(name){return {id:uid(),name:name||'새 모델',gender:'',nationality:'',age:'',hair:'',skin:'',face:'',makeup:'',lockFace:true,lockMakeup:true,bodyOverall:'',bodyUpper:'',bodyWaist:'',bodyLegs:'',height:'',features:'',faceRef:false,facePhotoId:null,nameInPrompt:false}}
+function newModel(name){return {id:uid(),name:name||'새 모델',gender:'',nationality:'',age:'',hair:'',skin:'',face:'',makeup:'',look:'',detailMigrated:false,lockFace:true,lockMakeup:true,bodyOverall:'',bodyUpper:'',bodyWaist:'',bodyLegs:'',height:'',features:'',faceRef:false,facePhotoId:null,nameInPrompt:false}}
 function defaultState(){
  const m=newModel('모델 1');
  return {v:2,tab:'model',models:[m],selModel:m.id,
@@ -306,7 +336,24 @@ function defaultState(){
 }
 const TAB_KEYS=['model','outfit','pose','bg','shot'];
 /* 마이그레이션(v1→v2): 데이터를 지우지 않고 새 구조로 옮김. 표정·시선은 그대로 state.expr/gaze(포즈·구도 탭),
-   카메라·조명은 그대로 state.shot(촬영 탭), 모델의 '기타 얼굴 특징(features)'은 '이목구비(face)'로 이동, 예전 '표정' 탭은 포즈·구도로 연결 */
+   카메라·조명은 그대로 state.shot(촬영 탭), 모델의 '기타 얼굴 특징(features)'은 '이목구비(face)'로 이동, 예전 '표정' 탭은 포즈·구도로 연결
+   v2→v3: 메이크업(makeup)+피부(skin)+헤어 색/디테일 필드를 '메이크업·헤어 디테일·피부(look)' 한 칸으로 합침. 기존 텍스트는 그대로 이어 붙이고,
+   합친 뒤 원본 필드는 비움(복제는 원본 보존용으로만 남김). 헤어(hair)는 내용 그대로 '헤어스타일'로 사용(자동 분리 안 함). 한 번만 실행(detailMigrated) */
+function isBlankModel(m){return [m.gender,m.nationality,m.age,m.hair,m.face,m.look,m.bodyOverall,m.bodyUpper,m.bodyWaist,m.bodyLegs,m.height].every(v=>!(v||'').trim())&&!m.facePhotoId}
+function migrateModelDetail(m){
+ if(m.detailMigrated)return m;
+ const parts=[];
+ const add=(label,v)=>{v=(v||'').trim();if(!v)return;if(parts.some(p=>p.t===v))return;parts.push({label,t:v})};
+ add('메이크업',m.makeup);add('피부',m.skin);
+ for(const k of ['hairColor','hairDetail','hairDetails','babyHair'])add('헤어 디테일',m[k]);
+ if(parts.length){
+  const merged=parts.some(p=>p.label==='헤어 디테일')?parts.map(p=>p.label+': '+p.t).join('\n'):parts.map(p=>p.t).join('\n');
+  m.look=(m.look||'').trim()?m.look.replace(/\s+$/,'')+'\n'+merged:merged;
+ }
+ m.makeup='';m.skin='';for(const k of ['hairColor','hairDetail','hairDetails','babyHair'])if(k in m)m[k]='';
+ if(!('lockMakeup' in m))m.lockMakeup=true;
+ m.detailMigrated=true;return m;
+}
 function normalize(s){
  const d=defaultState(); if(!s||typeof s!=='object')return d;
  const r=Object.assign(d,s);
@@ -317,7 +364,7 @@ function normalize(s){
  r.cut=Object.assign({hair:''},s.cut||{});
  if(!TAB_KEYS.includes(r.tab))r.tab=(r.tab==='expr')?'pose':'model';
  if(!Array.isArray(r.models)||!r.models.length){const m=newModel('모델 1');r.models=[m];r.selModel=m.id}
- r.models=r.models.map(m0=>{const m=Object.assign(newModel(),m0);if(!(m.face||'').trim()&&(m.features||'').trim()){m.face=m.features;m.features=''}return m});
+ r.models=r.models.map(m0=>{const m=Object.assign(newModel(),m0,{detailMigrated:!!m0.detailMigrated});if(!(m.face||'').trim()&&(m.features||'').trim()){m.face=m.features;m.features=''}return migrateModelDetail(m)});
  r.outfits=(Array.isArray(r.outfits)?r.outfits:[]).map(o=>Object.assign({id:uid(),cls:'mannequin',cat:'',name:'',desc:'',fields:{},photoId:null},o,{fields:Object.assign({},o.fields||{})}));
  r.poses=Array.isArray(r.poses)?r.poses:[];
  r.v=2;
@@ -412,6 +459,11 @@ function outfitBody(lang,o){
  if((state.extraAcc||'').trim())L.push(t('지정 장신구·액세서리','Specified jewelry/accessories')+': '+state.extraAcc.trim());
  return L.join('\n');
 }
+/* 아이콘 포즈 설명에서 직접 지정한 손/발 관련 문장을 빼서 중복·충돌을 막음 */
+function stripSentences(desc,kw){
+ const parts=String(desc).split(/(?<=[.!?])\s+/);
+ return parts.filter(x=>!kw.some(k=>x.toLowerCase().includes(k))).join(' ').trim().replace(/[.;\s]+$/,'');
+}
 function buildPrompt(lang){
  const en=lang==='en',t=(a,b)=>en?b:a;
  const lab=o=>(o&&o.k!=='none')?(en?o.en:o.ko):'';
@@ -423,8 +475,11 @@ function buildPrompt(lang){
  const whoP=m?[tr(m.nationality),tr(m.age),tr(m.gender)].filter(Boolean):[];
  const who=(whoP.join(' ')+' '+t('모델','model')).trim();
  // 포즈
- let poseDesc='',poseShort='';const pr=curPoseRef();
- if(P.mode==='icon'){const pi=opt(O.poseIcons,P.icon);if(pi){poseDesc=en?pi.en:pi.kd;poseShort=en?pi.es:pi.ko+' 포즈'}}
+ let poseDesc='',poseShort='';const pr=curPoseRef();const manHands=(P.hands||'').trim(),manFeet=(P.feet||'').trim();
+ if(P.mode==='icon'){const pi=opt(O.poseIcons,P.icon);if(pi){let pd=en?pi.en:pi.kd;
+   if(manHands)pd=stripSentences(pd,en?['hand','arm']:['손','팔']);
+   if(manFeet)pd=stripSentences(pd,en?['feet','foot','leg','knee','toes']:['발','다리','무릎']);
+   poseDesc=pd;poseShort=en?pi.es:pi.ko+' 포즈'}}
  else if(P.mode==='person'&&pr){poseDesc=t('포즈 참조 사진의 자세만 따름(옷·신발·헤어·얼굴·배경은 사용하지 않음)','Follow only the posture of the pose reference photo (no clothing, shoes, hair, face or background from it)');if((pr.note||'').trim())poseDesc+='; '+t('메모','note')+': '+pr.note.trim();poseShort=t('포즈 참조 사진의 자세','pose from the reference photo')}
  else if(P.mode==='text'&&(P.text||'').trim()){poseDesc=P.text.trim();poseShort=t('지정 포즈','custom pose')}
  // 환경
@@ -449,10 +504,9 @@ function buildPrompt(lang){
   if(m.nameInPrompt&&(m.name||'').trim())ap.push(t('이름','Name')+': '+m.name.trim());
   if(whoP.length)ap.push(whoP.join(' '));
   const hair=((state.cut&&state.cut.hair)||'').trim()||(m.hair||'').trim();
-  if(hair)ap.push(t('헤어','Hair')+': '+tr(hair));
-  if((m.skin||'').trim())ap.push(t('피부','Skin')+': '+tr(m.skin));
+  if(hair)ap.push(t('헤어스타일','Hairstyle')+': '+tr(hair));
   if((m.face||'').trim())ap.push(t('이목구비','Facial features')+fx(m.lockFace)+': '+m.face.trim());
-  if((m.makeup||'').trim())ap.push(t('메이크업','Makeup')+fx(m.lockMakeup)+': '+m.makeup.trim());
+  if((m.look||'').trim())ap.push(t('메이크업·헤어 디테일·피부','Makeup, hair details & skin')+fx(m.lockMakeup)+': '+m.look.trim().replace(/\s*\n\s*/g,'; '));
   if(m.faceRef&&m.facePhotoId&&IMG.has(m.facePhotoId))ap.push(t('얼굴: 대표 얼굴 사진과 같은 얼굴(생김새만 참고)','Face: same face as the face reference photo (facial features only)'));
   const bp=[];
   if(vis>=1&&(m.bodyOverall||'').trim())bp.push(tr(m.bodyOverall));
@@ -467,8 +521,8 @@ function buildPrompt(lang){
  // [포즈]
  const po=[];if(poseDesc)po.push(poseDesc);
  const dir=opt(O.dir,P.dir);if(dir&&dir.k!=='none')po.push(lab(dir));
- if((P.hands||'').trim())po.push(t('손','Hands')+': '+P.hands.trim());
- if((P.feet||'').trim())po.push(t('발','Feet')+': '+P.feet.trim());
+ if(manHands)po.push((P.mode==='icon'?t('손·팔(직접 지정)','Hands/arms (specified)')+': ':t('손','Hands')+': ')+manHands);
+ if(manFeet)po.push((P.mode==='icon'?t('발·다리(직접 지정)','Feet/legs (specified)')+': ':t('발','Feet')+': ')+manFeet);
  const gz=opt(O.gaze,state.gaze);if(gz&&gz.k!=='none')po.push(t('시선: ','Gaze: ')+lab(gz));
  if(expr)po.push(t('표정: ','Expression: ')+expr);
  S.push([t('포즈','Pose'),po.join('; ')]);
@@ -511,11 +565,10 @@ function tabModel(){
  const bodyOpen=[m.bodyUpper,m.bodyWaist,m.bodyLegs,m.height].some(v=>(v||'').trim());
  h+='<section class="card"><div class="fgrid">'+
   fld('m:name','이름',m.name,'예: 하나')+fld('m:gender','성별',m.gender,'예: 여성','list="dl-gender"')+fld('m:nationality','국적',m.nationality,'예: 한국인','list="dl-nat"')+fld('m:age','연령',m.age,'예: 20대 초반','list="dl-age"')+'</div>'+
-  fld('m:skin','피부',m.skin,'예: 밝은 웜톤 피부')+
-  '<div class="lk">'+fld('m:face','이목구비',m.face,'예: 둥근 얼굴형, 쌍꺼풀 있는 큰 눈, 낮은 코, 작은 입')+tgl('m:lockFace','고정',m.lockFace)+'</div>'+
-  '<div class="lk">'+fld('m:makeup','메이크업',m.makeup,'예: 내추럴 코랄 립, 연한 브라운 아이섀도')+tgl('m:lockMakeup','고정',m.lockMakeup)+'</div>'+
+  '<div class="lk">'+area('m:face','이목구비',m.face,'예: 둥근 얼굴형, 쌍꺼풀 있는 큰 눈, 낮은 코, 작은 입')+tgl('m:lockFace','고정',m.lockFace)+'</div>'+
+  '<div class="lk">'+area('m:look','메이크업·헤어 디테일·피부',m.look,'예: 내추럴 코랄 립, 연한 브라운 아이섀도 / 흑발, 윤기 있는 머릿결, 이마 옆 잔머리 / 밝은 웜톤 피부')+tgl('m:lockMakeup','고정',m.lockMakeup)+'</div>'+
   '<p class="hint">‘고정’을 켜면 프롬프트에 모든 컷 동일하게 유지한다고 적혀요.</p>'+
-  fld('m:hair','헤어 (기본값 — 컷마다 포즈·구도 탭에서 바꿀 수 있어요)',m.hair,'예: 어깨 길이 흑발 스트레이트, 일자 앞머리')+
+  fld('m:hair','헤어스타일 (보브, 업두, 트윈테일 등 — 컷마다 포즈·구도 탭에서 바꿀 수 있어요)',m.hair,'예: 턱선 단발 보브')+
   fld('m:bodyOverall','체형 (한 줄로 [외모]에 들어가요. 얼굴 클로즈업이면 빠져요)',m.bodyOverall,'예: 슬림','list="dl-body"')+
   '<details class="sub2"'+(bodyOpen?' open':'')+'><summary>부위별 체형 (선택)</summary>'+fld('m:bodyUpper','상체·어깨·팔 (바스트샷부터)',m.bodyUpper,'예: 좁은 어깨, 가는 팔')+fld('m:bodyWaist','허리·골반 (웨이스트샷부터)',m.bodyWaist,'예: 잘록한 허리')+fld('m:bodyLegs','다리 (니샷부터)',m.bodyLegs,'예: 길고 곧은 다리')+fld('m:height','키 (풀샷부터)',m.height,'예: 168cm')+'</details>'+
   '<details class="sub2"'+(m.faceRef||m.nameInPrompt?' open':'')+'><summary>더보기 · 얼굴 사진 참조 · 복제/삭제</summary>'+
@@ -545,7 +598,7 @@ function tabOutfit(){
 function tabPose(){
  const P=state.pose;
  let h='<section class="card"><h2>포즈</h2><div class="seg">'+[['icon','아이콘'],['person','인물 사진'],['text','텍스트']].map(([k,l])=>'<button type="button" class="'+(P.mode===k?'on':'')+'" data-act="pick" data-key="pose.mode" data-val="'+k+'">'+l+'</button>').join('')+'</div>';
- if(P.mode==='icon'){h+='<div class="pgrid">'+O.poseIcons.map(x=>'<button type="button" class="pbtn '+(P.icon===x.k?'on':'')+'" data-act="pick" data-key="pose.icon" data-val="'+x.k+'"><span class="ic">'+x.i+'</span>'+esc(x.ko)+'</button>').join('')+'</div>'}
+ if(P.mode==='icon'){h+='<div class="pgrid">'+O.poseIcons.map(x=>'<button type="button" class="pbtn '+(P.icon===x.k?'on':'')+'" data-act="pick" data-key="pose.icon" data-val="'+x.k+'"><span class="ic">'+x.i+'</span>'+esc(x.ko)+'</button>').join('')+'</div>';const spi=opt(O.poseIcons,P.icon);if(spi)h+='<div class="posedesc"><b>'+spi.i+' '+esc(spi.ko)+'</b><div>'+esc(spi.kd)+'</div></div>'}
  else if(P.mode==='person'){
   h+='<p class="hint">포즈 사진은 자세만 참고해요(옷·신발 제외). 붙여넣기로도 추가돼요.</p><div class="row"><button type="button" class="btn primary" data-act="addPose">+ 포즈 사진 추가</button></div>';
   if(!state.poses.length)h+='<div class="empty">포즈 참조 사진이 없어요.</div>';
@@ -556,7 +609,7 @@ function tabPose(){
  h+='<div class="fgrid">'+sel('s:pose.dir','몸 방향',O.dir,P.dir)+sel('s:pose.frame','화면 속 위치',O.frame,P.frame)+'</div>'+
   '<details class="sub2"'+((P.hands||P.feet)?' open':'')+'><summary>손·발 위치 (선택)</summary>'+fld('s:pose.hands','손',P.hands,'예: 오른손은 앞치마 주머니에')+fld('s:pose.feet','발',P.feet,'예: 왼발을 앞으로 반 걸음')+'</details></section>'+
   '<section class="card"><h2>이번 컷</h2><p class="hint">머리·표정·시선은 컷마다 바꿔도 모델 설정은 그대로예요. ‘지정 안 함’이면 프롬프트에 안 넣어요.</p>'+
-  fld('s:cut.hair','헤어 (비우면 모델 기본 헤어)',state.cut.hair,'예: 포니테일로 묶음')+
+  fld('s:cut.hair','헤어스타일 (비우면 모델 기본 헤어스타일)',state.cut.hair,'예: 포니테일로 묶음')+
   '<div class="lbl">표정</div>'+chipRow('expr',O.expr,state.expr)+
   (state.expr==='custom'?fld('s:exprCustom','표정 직접 입력',state.exprCustom,'예: 입꼬리만 살짝 올린 은은한 미소'):'')+
   '<div class="lbl">시선</div>'+chipRow('gaze',O.gaze,state.gaze)+'</section>';
@@ -758,7 +811,14 @@ const A={
  importMerge:()=>{const data=pendingImport;if(!data)return;const s=normalize(data.state);
   for(const [id,v] of Object.entries(data.images||{}))if(typeof v==='string'&&v.startsWith('data:image/'))putImg(id,v);
   const mergeArr=(cur,inc)=>{for(const x of inc){const i=cur.findIndex(y=>y.id===x.id);if(i>=0)cur[i]=x;else cur.push(x)}};
-  mergeArr(state.models,s.models);mergeArr(state.outfits,s.outfits);mergeArr(state.poses,s.poses);
+  /* 파일에 모델이 없으면(models:[]) normalize가 만든 기본 '모델 1'을 합치지 않음 */
+  const incModels=(data.state&&Array.isArray(data.state.models)&&data.state.models.length)?s.models:[];
+  const onlyDefault=state.models.length===1&&isBlankModel(state.models[0]);
+  if(incModels.length&&onlyDefault)state.models=[];
+  mergeArr(state.models,incModels);
+  if(!state.models.length){const m=newModel('모델 1');state.models=[m]}
+  if(!state.models.some(x=>x.id===state.selModel))state.selModel=state.models[0].id;
+  mergeArr(state.outfits,s.outfits);mergeArr(state.poses,s.poses);
   for(const cls of Object.keys(CLS)){for(const c of (s.cats[cls]||[]))if(!state.cats[cls].includes(c))state.cats[cls].push(c)}
   pendingImport=null;persist();closeModal();renderAll();alert('합치기 완료');},
  importReplace:async()=>{const data=pendingImport;if(!data)return;if(!confirm('현재 데이터를 모두 지우고 교체할까요?'))return;
